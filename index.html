@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pengamatan Hilal Indonesia</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-moon logo-icon"></i>
+          <div>
+            <h1>Sistem Pengamatan Hilal</h1>
+            <p class="subtitle">
+              Data Keterlihatan Hilal Indonesia 1442-1446 H
+            </p>
+          </div>
+        </div>
+        <button class="btn-add" id="addDataBtn">
+          <i class="fas fa-plus"></i> Tambah Data
+        </button>
+      </header>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid">
+        <div class="stat-card stat-positive">
+          <div class="stat-icon">
+            <i class="fas fa-eye"></i>
+          </div>
+          <div>
+            <h3>Terlihat</h3>
+            <p class="stat-count" id="positiveCount">0</p>
+          </div>
+        </div>
+        <div class="stat-card stat-negative">
+          <div class="stat-icon">
+            <i class="fas fa-eye-slash"></i>
+          </div>
+          <div>
+            <h3>Tidak Terlihat</h3>
+            <p class="stat-count" id="negativeCount">0</p>
+          </div>
+        </div>
+        <div class="stat-card stat-calculate">
+          <div class="stat-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div>
+            <h3>Perlu Hitung</h3>
+            <p class="stat-count" id="calculateCount">0</p>
+          </div>
+        </div>
+        <div class="stat-card stat-total">
+          <div class="stat-icon">
+            <i class="fas fa-database"></i>
+          </div>
+          <div>
+            <h3>Total Data</h3>
+            <p class="stat-count" id="totalCount">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content Grid -->
+      <main class="main-grid">
+        <!-- Criteria Section -->
+        <section class="criteria-card">
+          <h2>
+            <i class="fas fa-clipboard-check"></i> Kriteria Visibilitas Hilal
+          </h2>
+          <div class="criteria-list">
+            <div class="criterion negative">
+              <span class="criterion-number">1</span>
+              <div>
+                <h4>Elongasi &lt; 10.8°</h4>
+                <p>Bulan tidak terlihat (Negatif)</p>
+              </div>
+            </div>
+            <div class="criterion positive">
+              <span class="criterion-number">2</span>
+              <div>
+                <h4>Elongasi &gt; 25°</h4>
+                <p>Bulan terlihat (Positif)</p>
+              </div>
+            </div>
+            <div class="criterion positive">
+              <span class="criterion-number">3</span>
+              <div>
+                <h4>10.8° ≤ Elongasi ≤ 25° dan Depresi ≥ 11.1°</h4>
+                <p>Bulan terlihat (Positif)</p>
+              </div>
+            </div>
+            <div class="criterion calculate">
+              <span class="criterion-number">4</span>
+              <div>
+                <h4>10.8° ≤ Elongasi ≤ 25° dan Depresi &lt; 11.1°</h4>
+                <p>Perlu perhitungan lanjutan</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-card">
+          <h2><i class="fas fa-calculator"></i> Kalkulator Hilal</h2>
+          <div class="calculator-form">
+            <div class="input-group">
+              <label for="elongasiInput">
+                <i class="fas fa-ruler-combined"></i> Elongasi (°)
+              </label>
+              <input
+                type="number"
+                id="elongasiInput"
+                step="0.1"
+                placeholder="Masukkan elongasi"
+              />
+            </div>
+            <div class="input-group">
+              <label for="depresiInput">
+                <i class="fas fa-sun"></i> Depresi Matahari (°)
+              </label>
+              <input
+                type="number"
+                id="depresiInput"
+                step="0.1"
+                placeholder="Masukkan depresi"
+              />
+            </div>
+            <button class="btn-calculate" id="calculateBtn">
+              <i class="fas fa-calculator"></i> Hitung Status
+            </button>
+          </div>
+          <div class="result-box" id="resultBox">
+            <div class="result-placeholder">
+              <i class="fas fa-moon"></i>
+              <p>Hasil akan muncul di sini</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Table Section -->
+        <section class="table-card full-width">
+          <div class="table-header">
+            <h2><i class="fas fa-table"></i> Data Pengamatan Hilal</h2>
+            <div class="table-controls">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Cari lokasi atau bulan..."
+                />
+              </div>
+              <select id="statusFilter" class="filter-select">
+                <option value="all">Semua Status</option>
+                <option value="positive">Terlihat</option>
+                <option value="negative">Tidak Terlihat</option>
+                <option value="calculate">Perlu Hitung</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-container">
+            <table id="hilalTable">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Awal Bulan</th>
+                  <th>Tahun</th>
+                  <th>Tanggal</th>
+                  <th>Jam</th>
+                  <th>Lokasi</th>
+                  <th>Tinggi (°)</th>
+                  <th>Elongasi (°)</th>
+                  <th>Depresi (°)</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <!-- Data akan diisi oleh JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Sistem Pengamatan Hilal Indonesia © 2024</p>
+        <p class="footer-sub">
+          Data 1442-1446 Hijriyah | Kriteria Berdasarkan Elongasi & Depresi
+          Matahari
+        </p>
+      </footer>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="dataModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-plus-circle"></i> Data Pengamatan Baru</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <form id="hilalForm">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="awalBulan">Awal Bulan *</label>
+                <input type="text" id="awalBulan" required />
+              </div>
+              <div class="form-group">
+                <label for="tahun">Tahun Hijriyah *</label>
+                <input
+                  type="number"
+                  id="tahun"
+                  min="1400"
+                  max="1500"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="tanggal">Tanggal Pengamatan *</label>
+                <input type="date" id="tanggal" required />
+              </div>
+              <div class="form-group">
+                <label for="jam">Jam Terlihat</label>
+                <input type="time" id="jam" />
+              </div>
+              <div class="form-group">
+                <label for="lokasi">Lokasi *</label>
+                <input type="text" id="lokasi" required />
+              </div>
+              <div class="form-group">
+                <label for="tinggi">Tinggi Hilal (°) *</label>
+                <input type="number" id="tinggi" step="0.0001" required />
+              </div>
+              <div class="form-group">
+                <label for="elongasi">Elongasi (°) *</label>
+                <input type="number" id="elongasi" step="0.0001" required />
+              </div>
+              <div class="form-group">
+                <label for="depresi">Depresi Matahari (°) *</label>
+                <input type="number" id="depresi" step="0.0001" required />
+              </div>
+              <div class="form-group">
+                <label for="lt">Lintang (LT) *</label>
+                <input type="number" id="lt" step="0.000001" required />
+              </div>
+              <div class="form-group">
+                <label for="bt">Bujur (BT) *</label>
+                <input type="number" id="bt" step="0.000001" required />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary modal-close">
+              Batal
+            </button>
+            <button type="submit" class="btn-primary">Simpan Data</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
